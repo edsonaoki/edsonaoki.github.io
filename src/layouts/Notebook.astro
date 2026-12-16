@@ -16,12 +16,12 @@ const Name = title ? 'div' : 'h1';
     <title>{title ? title + ' — Edson Hiroshi Aoki' : 'Edson Hiroshi Aoki — Blog'}</title>
     <meta name="author" content="Edson Hiroshi Aoki" />
     <meta name="description" content={description} />
-    <link rel="icon" href="/icon.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/icon.svg?v=2" />
   </head>
   <body>
     <header>
       <Name class="name">
-        <a href="/"><img src="/icon.svg" width="32" height="32" alt="" />Edson Hiroshi Aoki</a>
+        <a href="/"><img src="/icon.svg?v=2" width="32" height="32" alt="" />Edson Hiroshi Aoki</a>
       </Name>
       <nav aria-label="Main">
         <a href="/projects/" aria-current={Astro.url.pathname === '/projects/' ? 'page' : undefined}>Projects</a>
