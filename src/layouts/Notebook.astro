@@ -1,5 +1,7 @@
 ---
 import '../style.css';
+import { posts } from '../posts';
+import PostDates from './PostDates.astro';
 
 interface Props {
   title?: string;
@@ -7,6 +9,7 @@ interface Props {
 }
 const { title, description } = Astro.props;
 const Name = title ? 'div' : 'h1';
+const dates = posts.find(post => post.href === Astro.url.pathname)?.dates;
 ---
 <!doctype html>
 <html lang="en">
@@ -16,6 +19,13 @@ const Name = title ? 'div' : 'h1';
     <title>{title ? title + ' — Edson Hiroshi Aoki, PhD' : 'Edson Hiroshi Aoki, PhD — Blog'}</title>
     <meta name="author" content="Edson Hiroshi Aoki, PhD" />
     <meta name="description" content={description} />
+    {dates && <>
+      <meta name="dcterms.created" content={dates.created} />
+      <meta property="article:published_time" content={dates.published} />
+      <meta property="article:modified_time" content={dates.updated} />
+      <meta name="knowledge-cutoff" content={dates.knowledgeCutoff} />
+      <meta name="knowledge-cutoff-basis" content={dates.cutoffBasis} />
+    </>}
     <link rel="icon" type="image/svg+xml" sizes="any" href="/icon.svg?v=2" />
   </head>
   <body>
@@ -33,6 +43,7 @@ const Name = title ? 'div' : 'h1';
       {title ? (
         <article>
           <h1>{title}</h1>
+          {dates && <PostDates dates={dates} />}
           <slot />
           <footer><a href="/">← All posts</a></footer>
         </article>

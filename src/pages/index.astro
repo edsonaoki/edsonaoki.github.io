@@ -1,5 +1,6 @@
 ---
 import Notebook from '../layouts/Notebook.astro';
+import PostDates from '../layouts/PostDates.astro';
 import { posts } from '../posts';
 ---
 <Notebook description="Edson Hiroshi Aoki’s blog on generative AI, AI-native ways of working and how agents manage their own knowledge.">
@@ -9,7 +10,7 @@ import { posts } from '../posts';
     <h2>Blog posts</h2>
     {posts.map(post => (
       <article>
-        <small>{post.series} · {post.installment}</small>
+        <small>{post.series} · {post.installment}</small> · <PostDates dates={post.dates} compact />
         <h3><a href={post.href}>{post.title}</a></h3>
         <p>{post.summary}</p>
       </article>

@@ -1,5 +1,6 @@
 ---
 import Notebook from '../layouts/Notebook.astro';
+import PostDates from '../layouts/PostDates.astro';
 import { projects, posts } from '../posts';
 ---
 <Notebook title="Projects" description="Edson Hiroshi Aoki’s projects on self-improving data agents and the development of Melkiria.">
@@ -9,7 +10,7 @@ import { projects, posts } from '../posts';
       <p>{project.description}</p>
       {posts.some(post => post.project === key) && <ul>
         {posts.filter(post => post.project === key).map(post => (
-          <li><a href={post.href}>{post.title}</a></li>
+          <li><a href={post.href}>{post.title}</a> · <PostDates dates={post.dates} compact /></li>
         ))}
       </ul>}
     </section>

@@ -1,0 +1,17 @@
+---
+import type { ArticleDates } from '../posts';
+
+interface Props { dates: ArticleDates; compact?: boolean }
+const { dates, compact } = Astro.props;
+const format = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Singapore', day: 'numeric', month: 'short', year: 'numeric',
+  ...(!compact && { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
+});
+const show = (stamp: string) => format.format(new Date(stamp));
+const revised = dates.updated !== dates.published;
+---
+<small class="post-dates">
+  {!compact && 'Published '}<time datetime={dates.published}>{show(dates.published)}</time>
+  {!compact && revised && <> · Updated <time datetime={dates.updated}>{show(dates.updated)}</time></>}
+  {!compact && ' SGT'}
+</small>

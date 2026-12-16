@@ -9,13 +9,28 @@ export const projects = {
   },
 };
 
+export type ArticleDates = {
+  created: string;
+  published: string;
+  updated: string;
+  knowledgeCutoff: string;
+  cutoffBasis: string;
+};
+
 export const posts = [
   {
     project: 'data',
+    dates: {
+      created: '2026-12-16T11:48:08+08:00',
+      published: '2026-12-16T13:40:10+08:00',
+      updated: '2026-12-16T13:40:10+08:00',
+      knowledgeCutoff: '2026-11-23T11:03:35+08:00',
+      cutoffBasis: 'Experiment presentation snapshot (estimated)',
+    },
     series: projects.data.name,
     installment: 'Part 1 of 5',
     href: '/how-much-business-knowledge-does-a-data-agent-need/',
     title: 'How much business knowledge does a data agent need?',
     summary: 'I asked a data agent 50 questions about Formula 1. All 50 SQL queries ran without errors. Five gave me the results I wanted.',
   },
-] satisfies { project: keyof typeof projects; series?: string; installment?: string; href: string; title: string; summary: string }[];
+] satisfies { project: keyof typeof projects; dates: ArticleDates; series?: string; installment?: string; href: string; title: string; summary: string }[];
