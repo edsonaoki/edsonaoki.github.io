@@ -1,21 +1,19 @@
 ---
 import Notebook from '../layouts/Notebook.astro';
+import { posts } from '../posts';
 ---
-<Notebook description="Edson Aoki’s notes on self-improving AI agents and on using AI to develop a tactical role-playing game.">
-  <p>One of the things that interests me about AI is the amount of work we may end up doing ourselves in order to automate a particular task.</p>
-  <p>For instance, if I have to explain to a data agent how to calculate the same metric every time I ask for a slightly different analysis, I might very well spend more time explaining the calculation than I would have spent writing the SQL myself. I’m interested in how we can get these agents to learn from the work we have already done with them.</p>
-
+<Notebook description="Edson Hiroshi Aoki’s blog on self-improving data agents and AI-native ways of working.">
   <section id="research">
-    <h2>Research notes</h2>
-    <h3><a href="/self-improvement-loops/">Testing a self-improvement loop</a></h3>
-    <p>Suppose two versions of a data agent answer 50% of our questions correctly. It makes quite a difference whether they got the same 50% right.</p>
+    <h2>Blog posts</h2>
+    {posts.map(post => (
+      <article>
+        <h3><a href={post.href}>{post.title}</a></h3>
+        <p>{post.summary}</p>
+      </article>
+    ))}
   </section>
-
-  <section id="projects">
-    <h2>Projects</h2>
-    <h3><a href="/evoontology/">EvoOntology</a></h3>
-    <p>I’m experimenting with having a data agent learn how we define the metrics we use in our analyses. I use the example of counting customers to illustrate what information I would like the agent to retain.</p>
-    <h3><a href="/melkiria/">Melkiria</a></h3>
-    <p>On a somewhat different subject, I’m developing a tactical role-playing game for mobile phones. This has given me an opportunity to experiment with using AI in the design of the game as well as in the implementation.</p>
-  </section>
+  <script is:inline>
+    // Keep bookmarks to the former homepage section working.
+    if (location.hash === '#projects') location.replace('/projects/');
+  </script>
 </Notebook>

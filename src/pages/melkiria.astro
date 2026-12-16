@@ -1,7 +1,9 @@
 ---
 import Notebook from '../layouts/Notebook.astro';
+import { posts } from '../posts';
+const post = posts.find(item => item.href === Astro.url.pathname)!;
 ---
-<Notebook title="Melkiria" description="Using AI in the development of a tactical mobile RPG, illustrated by the decision to let a player undo a move.">
+<Notebook title={post.title} description="Using AI in the development of a tactical mobile RPG, illustrated by the decision to let a player undo a move.">
   <p>Melkiria is a tactical role-playing game I’m developing for mobile phones. One of the difficulties I find in specifying what I want an AI coding assistant to implement is that, in the case of a game, I would quite often like to play it first.</p>
   <p>Take for instance a decision as simple as whether or not to include an undo button.</p>
 

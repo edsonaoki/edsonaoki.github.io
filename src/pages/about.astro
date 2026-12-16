@@ -1,11 +1,18 @@
 ---
 import Notebook from '../layouts/Notebook.astro';
 ---
-<Notebook title="About" description="Edson Hiroshi Aoki, data science lead at DBS Bank in Singapore.">
-  <img class="portrait" src="/edson-about.webp" width="512" height="512" alt="Edson Hiroshi Aoki" />
-  <p>My name is Edson Hiroshi Aoki. I’m a data science lead at DBS Bank in Singapore, where I work on applications of generative AI and AI agents.</p>
-  <p>My background is in applied mathematics. I did my PhD at the University of Twente, in the Netherlands, working on particle filters. One of the problems I studied was how to keep track of the identity of several objects when all we have are noisy measurements of their positions.</p>
-  <p>Since then I’ve worked on problems ranging from analysing how people move around Singapore using public transport to deciding which recommendations to make to bank customers.</p>
-  <p>Having spent a good part of my career automating other people’s work, I’m particularly interested in how much of the work of a data scientist we can automate. This is one of the motivations for my <a href="/evoontology/">experiments with data agents</a>.</p>
-  <p>The views expressed here are my own.</p>
+<Notebook title="About" description="Edson Hiroshi Aoki, data science lead at DBS Bank in Singapore, on applied mathematics, AI-native ways of working and self-improving agents.">
+  <img class="portrait" src="/edson-about.webp" width="520" height="780" alt="Edson Hiroshi Aoki" />
+  <p>My professional background is a bit of a mess. I’ve worked on avionics simulators, robotics and command and control systems, among other things. I have a PhD in applied mathematics from the University of Twente and I’m currently a data science lead at DBS Bank in Singapore.</p>
+  <p>With the benefit of hindsight I could probably come up with a fairly convincing explanation of how I planned all this.</p>
+  <p>One advantage of moving from one field to another is that I occasionally recognise an old problem in a rather unlikely place.</p>
+  <p>For instance, part of my PhD work dealt with keeping track of several moving objects. Having obtained a new measurement, we first have to figure out which of the objects, if any, it refers to. Updating our estimate of the position of the wrong object can leave us considerably worse off than if we had simply ignored the measurement.</p>
+  <p>I find myself thinking along much the same lines when considering how an AI agent should manage its own knowledge. If I correct the way it calculates the number of customers for a particular report, which of the other reports, if any, should it change?</p>
+  <p>This is one of the aspects of AI-native ways of working that interests me most. If I have to go through all the instructions I’ve previously given the agent every time I correct it, I may very well end up spending more time maintaining the instructions than I would have spent doing the work myself.</p>
+  <p>I write about my experiments with <a href="/projects/">self-improving data agents</a> on this site. The views expressed here are my own.</p>
+  <p class="profiles">
+    <a href="https://github.com/edsonaoki">GitHub</a>
+    <a href="https://sg.linkedin.com/in/edson-hiroshi-aoki-30012220">LinkedIn</a>
+    <a href="https://medium.com/@edsonaoki">Medium</a>
+  </p>
 </Notebook>

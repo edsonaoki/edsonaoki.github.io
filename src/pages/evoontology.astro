@@ -1,19 +1,11 @@
----
-import Notebook from '../layouts/Notebook.astro';
----
-<Notebook title="EvoOntology" description="An experiment with data agents that learn reporting definitions from corrections to SQL queries.">
-  <p>Suppose we have a data analyst who is very familiar with SQL but has never worked with our database. How much of what we would have to explain to this analyst could a data agent learn from the corrections we make to the SQL queries it generates?</p>
-  <p>This is what I’m experimenting with in EvoOntology. I use Formula 1 data and a set of reporting conventions made up for this purpose. The idea is to have definitions specific to whoever is requesting the analysis, which the agent would have difficulty inferring from the database alone.</p>
-  <p>For the sake of simplicity, let us use an example from retail.</p>
-
-  <h2>Calculating the number of customers</h2>
-  <p>Suppose we have a table containing one record per order and that on Monday we received 3 orders, 2 from Ada and 1 from Ben. If we ask the agent how many customers bought something on Monday and it simply counts the records, we will get 3 customers.</p>
-  <p>Anyone familiar with SQL will probably be tempted to tell the agent to replace <code>COUNT(*)</code> with <code>COUNT(DISTINCT customer_id)</code>. This will certainly solve our problem for Monday.</p>
-  <p>Now let us assume that on Tuesday we received only one order, again from Ada. Using the corrected query we get 2 customers on Monday and 1 on Tuesday. How many customers did we have over the two days?</p>
-  <p>Interestingly enough, if we add up the results of our two perfectly correct queries we are back to having 3 customers!</p>
-  <p>In order to arrive at the correct figure of 2, we need to count distinct customer IDs over the entire period for which we are doing the analysis. On the other hand, if we were interested in the number of orders, adding up the daily figures would give us exactly what we want, i.e. 4 orders.</p>
-
-  <h2>What information to keep?</h2>
-  <p>I would find it useful for the agent to retain both the fact that each record in this particular table corresponds to an order and the definition of a customer for the purpose of this report. The SQL expression by itself tells us very little about when to use it.</p>
-  <p>In the experiments I compare the answers obtained without retaining information from previous questions with those obtained by keeping written instructions or by updating an ontology. For the comparison I’m particularly interested in <a href="/self-improvement-loops/">how the agent handles new questions</a>.</p>
-</Notebook>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0;url=/counting-customers/" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL('/counting-customers/', Astro.site)} />
+    <title>Self-improving data agents — Edson Hiroshi Aoki</title>
+  </head>
+  <body><a href="/counting-customers/">Continue to the article on counting customers</a></body>
+</html>

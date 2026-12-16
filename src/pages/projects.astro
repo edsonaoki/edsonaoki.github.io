@@ -1,0 +1,17 @@
+---
+import Notebook from '../layouts/Notebook.astro';
+import { projects, posts } from '../posts';
+---
+<Notebook title="Projects" description="Edson Hiroshi Aoki’s projects on self-improving data agents and the development of Melkiria.">
+  {Object.entries(projects).map(([key, project]) => (
+    <section>
+      <h2>{project.name}</h2>
+      <p>{project.description}</p>
+      <ul>
+        {posts.filter(post => post.project === key).map(post => (
+          <li><a href={post.href}>{post.title}</a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Notebook>

@@ -1,13 +1,15 @@
 ---
 import Notebook from '../layouts/Notebook.astro';
+import { posts } from '../posts';
+const post = posts.find(item => item.href === Astro.url.pathname)!;
 ---
-<Notebook title="Testing a self-improvement loop" description="How to check whether feedback given to a data agent helps it answer other questions and what an overall accuracy figure can hide.">
+<Notebook title={post.title} description="How to check whether feedback given to a data agent helps it answer other questions and what an overall accuracy figure can hide.">
   <p>If we ask an AI agent a question, get an incorrect answer and subsequently provide the agent with the correct answer, we would certainly expect it to be able to answer the same question a second time. After all, we have just given it the answer.</p>
   <p>Now suppose we start a new session, such that the agent no longer has access to our conversation. If the agent has a mechanism to store and retrieve previous questions and their respective answers, we may still get the correct answer for exactly the same reason.</p>
   <p>Personally, I find this a perfectly useful feature. However, in the case of a data agent, I would be particularly interested in avoiding having to explain the same business definition every time I want to make use of it in a different analysis.</p>
 
   <h2>Which questions to use for testing?</h2>
-  <p>Let us take the <a href="/evoontology/">example of counting customers</a>. Having explained to the agent why a customer who places two orders on the same day should be counted only once, we could ask it to calculate the number of customers for an entire month.</p>
+  <p>Let us take the <a href="/counting-customers/">example of counting customers</a>. Having explained to the agent why a customer who places two orders on the same day should be counted only once, we could ask it to calculate the number of customers for an entire month.</p>
   <p>Note that we can get the correct figure for every single day of the month and still get an incorrect monthly figure by adding up the daily figures. This makes the monthly calculation a considerably more interesting test than simply asking for the number of customers on another day.</p>
   <p>I would also ask for the number of orders placed during the month. This is a calculation the agent might have been perfectly capable of doing before we started “improving” it.</p>
 
