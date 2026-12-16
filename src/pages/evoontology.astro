@@ -1,0 +1,18 @@
+---
+import Notebook from '../layouts/Notebook.astro';
+---
+<Notebook title="EvoOntology" description="A worked example of how a self-improving data agent might learn when to count distinct customers.">
+  <p>EvoOntology is my experiment with self-improving data agents. Here’s a toy example of a choice an agent faces when it decides what to remember.</p>
+  <h2>Three orders, two customers</h2>
+  <p>Imagine a shop that received three orders on Monday. Ada placed two and Ben placed one. Each order occupies one row in a table.</p>
+  <p>I ask how many customers bought something on Monday. The agent counts the rows and says three. I point out that Ada ordered twice.</p>
+  <p>It’s tempting to save a short instruction like “always count distinct customer IDs.” That gets Monday’s answer right. It also quietly breaks a perfectly good way of counting orders.</p>
+  <h2>A narrower correction</h2>
+  <p>I’d try saving what each row represents and when to use the customer ID. For this table, a row is an order. When counting buyers, count each customer ID once within the period in question.</p>
+  <p>Now suppose Ada places one more order on Tuesday. Here are the two checks I’d use for the combined period.</p>
+  <ul>
+    <li>How many people bought something over the two days? <strong>Two.</strong> Ada appears on both days.</li>
+    <li>How many purchases did those people make? <strong>Four.</strong> Every order counts.</li>
+  </ul>
+  <p>Those are the expected answers for this example. To see whether keeping the correction actually helps, I’d use the comparison in <a href="/self-improvement-loops/">Testing a self-improvement loop</a>.</p>
+</Notebook>

@@ -1,0 +1,41 @@
+---
+import '../style.css';
+
+interface Props {
+  title?: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const Name = title ? 'div' : 'h1';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? title + ' — Edson Aoki' : 'Edson Aoki — Research notes and projects'}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/icon.svg" />
+  </head>
+  <body>
+    <header>
+      <Name class="name">
+        <a href="/"><img src="/icon.svg" width="32" height="32" alt="" />Edson Aoki</a>
+      </Name>
+      <nav aria-label="Main">
+        <a href="/#research">Research</a>
+        <a href="/#projects">Projects</a>
+        <a href="https://github.com/edsonaoki">GitHub</a>
+      </nav>
+    </header>
+    <main>
+      {title ? (
+        <article>
+          <h1>{title}</h1>
+          <slot />
+          <footer><a href="/">← All notes and projects</a></footer>
+        </article>
+      ) : <slot />}
+    </main>
+  </body>
+</html>

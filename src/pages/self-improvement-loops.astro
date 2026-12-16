@@ -1,0 +1,15 @@
+---
+import Notebook from '../layouts/Notebook.astro';
+---
+<Notebook title="Testing a self-improvement loop" description="A way to test whether an AI agent can reuse a correction and recognize where it stops applying.">
+  <p>Suppose I tell a data agent that it counted the wrong thing. It revises its answer, and the new number checks out. I now know the agent can follow my correction while it’s right there in the conversation.</p>
+  <p>The interesting part comes when I start a fresh conversation.</p>
+  <h2>Two questions to keep aside</h2>
+  <p>Before giving the correction, I’d write down two more questions and their expected answers. I’d keep both out of the feedback the agent sees.</p>
+  <p>For the first, I’d change the wording and the data while keeping the same underlying problem. If the agent learned a useful rule, it should still know what to count.</p>
+  <p>For the second, I’d keep much of the wording but change what the question asks for. This time, following the same rule should give the wrong answer.</p>
+  <h2>Checking what changed</h2>
+  <p>I’d run both questions with and without the saved correction, keeping the model, tools and data fixed. I’d also repeat the runs. A single lucky answer can make a weak rule look convincing.</p>
+  <p>The most informative outcome for me would be a gain on the first question and a loss on the second. A total score could hide that trade. Looking at the two answers side by side would tell me where to narrow the rule before trying again.</p>
+  <p>I’ve sketched a <a href="/evoontology/">worked example for EvoOntology</a> using a shop with three orders.</p>
+</Notebook>

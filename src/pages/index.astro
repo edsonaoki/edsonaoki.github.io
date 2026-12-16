@@ -1,79 +1,21 @@
 ---
-import '@fontsource/ibm-plex-mono/latin-400.css';
-import '../style.css';
-
-// Cross sections along a three-lobed loop, projected onto the page.
-const rings = Array.from({ length: 216 }, (_, i) => {
-  const t = i * Math.PI / 108;
-  const x = 260 + 79 * (Math.sin(t) + 2 * Math.sin(2*t));
-  const y = 260 + 68 * (Math.cos(t) - 2 * Math.cos(2*t));
-  const angle = Math.atan2(79*(Math.cos(t)+4*Math.cos(2*t)),68*(Math.sin(t)-4*Math.sin(2*t)));
-  const width = 50 + 13 * Math.sin(3*t);
-  return { x, y, angle: angle * 180 / Math.PI, width };
-});
+import Notebook from '../layouts/Notebook.astro';
 ---
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Edson Aoki — Agentic AI research and projects</title>
-  <meta name="description" content="Edson Aoki explores self-improvement loops in AI agents and AI-native ways of working through EvoOntology and Melkiria." />
-  <link rel="icon" href="/icon.svg" />
-</head>
-<body id="top">
-  <header>
-    <a class="brand" href="#top"><img src="/icon.svg" width="38" height="38" alt="" />Edson Aoki</a>
-    <nav aria-label="Main">
-      <a href="#projects">Projects</a>
-      <a href="#research">Research</a>
-      <a href="https://github.com/edsonaoki">GitHub <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
-  <main>
-    <section class="hero" aria-labelledby="question">
-      <div>
-        <p class="label">Agentic AI research</p>
-        <h1 id="question">How can AI agents <em>learn from</em> their own work?</h1>
-        <p class="intro">I’m Edson Aoki. I study self-improvement loops in AI agents and explore AI-native ways of working through personal projects.</p>
-        <a class="button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
-      </div>
-      <svg class="loop" aria-hidden="true" viewBox="-30 -14 580 502" fill="none" stroke="currentColor" stroke-width="1.25">
-        {rings.map(({ x,y,angle,width }) => (
-          <ellipse rx={width.toFixed(2)} ry="24" transform={`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${angle.toFixed(2)})`}/>
-        ))}
-      </svg>
-    </section>
-    <section id="projects">
-      <h2>Selected projects</h2>
-      <div class="grid">
-        <article>
-          <svg aria-hidden="true" viewBox="0 0 80 80">
-            {Array.from({length: 5}, (_,i) => <path d="M40 6 74 23 40 40 6 23Z" transform={`translate(0 ${i*8})`}/>)}
-          </svg>
-          <p class="label">Data agents</p>
-          <h3>EvoOntology</h3>
-          <p>An experiment with self-improving data agents. Can an agent use feedback from one data question to answer the next one more accurately?</p>
-        </article>
-        <article>
-          <svg aria-hidden="true" viewBox="0 0 80 80">
-            <path d="M6 70V24H13V32H21V24H28V44H52V24H59V32H67V24H74V70H47V59A7 7 0 0 0 33 59V70ZM32 44V20H48V44M28 20L40 5 52 20ZM17 46V54M63 46V54M40 28V36"/>
-          </svg>
-          <p class="label">Mobile game · In development</p>
-          <h3>Melkiria</h3>
-          <p>A mobile game I’m developing to explore AI-native ways of working. Where can AI help me move from a design idea to something I can play and evaluate?</p>
-        </article>
-      </div>
-    </section>
-    <section id="research">
-      <h2>Research focus</h2>
-      <div>
-        <h3>Self-improvement loops</h3>
-        <p>Imagine a data agent that misreads a question. A correction can fix the immediate answer. What should the agent remember so it can avoid the same mistake on a different question?</p>
-        <p>That’s the part of the loop I’m interested in. To find out whether a change helps, I’d test it on new questions and check whether the agent still handles tasks it used to get right.</p>
-      </div>
-    </section>
-  </main>
-  <footer>Edson Aoki <a href="#top">Back to top ↑</a></footer>
-</body>
-</html>
+<Notebook description="Edson Aoki’s notes on how AI agents learn from experience and how AI changes the way we work.">
+  <p>I study how AI agents learn from experience. I’m especially interested in what happens after we correct an agent and give it a different problem.</p>
+  <p>I also explore how AI changes the way we work. One place I get to try out those ideas is in a tactical game I’m making for mobile.</p>
+
+  <section id="research">
+    <h2>Research notes</h2>
+    <h3><a href="/self-improvement-loops/">Testing a self-improvement loop</a></h3>
+    <p>Ask an agent the same question twice and it might remember the answer. I’d rather give it two new questions. One should reward the lesson it learned. The other should catch it applying that lesson too broadly.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <h3><a href="/evoontology/">EvoOntology</a></h3>
+    <p>My experiment with self-improving data agents. A small example about counting customers shows why the wording of a correction matters.</p>
+    <h3><a href="/melkiria/">Melkiria</a></h3>
+    <p>A tactical mobile RPG I’m developing with AI. A note on turning a rule about undoing a move into something I can play and judge for myself.</p>
+  </section>
+</Notebook>

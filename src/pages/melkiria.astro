@@ -1,0 +1,13 @@
+---
+import Notebook from '../layouts/Notebook.astro';
+---
+<Notebook title="Melkiria" description="A design note on using AI to explore when a player can undo a move in a tactical mobile RPG.">
+  <p>Melkiria is a tactical role-playing game I’m developing for mobile. It’s also where I experiment with AI-native ways of working. A small decision about movement illustrates what I mean.</p>
+  <h2>Undoing a move</h2>
+  <p>On a phone, it’s easy to tap the square next to the one you meant. I want to let a player take that move back. Now imagine that an enemy reacts halfway through the move. The player has just learned something about the enemy.</p>
+  <p>If I let the player rewind, they can try several paths to find out which ones provoke a reaction. An accommodation for a misplaced tap has become a way to scout.</p>
+  <h2>Turning the rule into a playtest</h2>
+  <p>I can give an AI assistant a pair of situations to set up. In one, the character completes a first move uninterrupted and can return to the starting square. In the other, an enemy reacts and the move stands.</p>
+  <p>That gives me something specific to try. I’d play the two situations back to back and pay attention to the instant the option to undo disappears. If I have to explain why it disappeared, I’d look at how the game shows the reaction before changing the rule.</p>
+  <p>That’s where I find a playable version useful. It lets me notice a problem with what the player sees even when the code follows the rule exactly.</p>
+</Notebook>
