@@ -1,15 +1,18 @@
 ---
 import Notebook from '../layouts/Notebook.astro';
 ---
-<Notebook title="Testing a self-improvement loop" description="A way to test whether an AI agent can reuse a correction and recognize where it stops applying.">
-  <p>Suppose I tell a data agent that it counted the wrong thing. It revises its answer, and the new number checks out. I now know the agent can follow my correction while it’s right there in the conversation.</p>
-  <p>The interesting part comes when I start a fresh conversation.</p>
-  <h2>Two questions to keep aside</h2>
-  <p>Before giving the correction, I’d write down two more questions and their expected answers. I’d keep both out of the feedback the agent sees.</p>
-  <p>For the first, I’d change the wording and the data while keeping the same underlying problem. If the agent learned a useful rule, it should still know what to count.</p>
-  <p>For the second, I’d keep much of the wording but change what the question asks for. This time, following the same rule should give the wrong answer.</p>
-  <h2>Checking what changed</h2>
-  <p>I’d run both questions with and without the saved correction, keeping the model, tools and data fixed. I’d also repeat the runs. A single lucky answer can make a weak rule look convincing.</p>
-  <p>The most informative outcome for me would be a gain on the first question and a loss on the second. A total score could hide that trade. Looking at the two answers side by side would tell me where to narrow the rule before trying again.</p>
-  <p>I’ve sketched a <a href="/evoontology/">worked example for EvoOntology</a> using a shop with three orders.</p>
+<Notebook title="Testing a self-improvement loop" description="How to check whether feedback given to a data agent helps it answer other questions and what an overall accuracy figure can hide.">
+  <p>If we ask an AI agent a question, get an incorrect answer and subsequently provide the agent with the correct answer, we would certainly expect it to be able to answer the same question a second time. After all, we have just given it the answer.</p>
+  <p>Now suppose we start a new session, such that the agent no longer has access to our conversation. If the agent has a mechanism to store and retrieve previous questions and their respective answers, we may still get the correct answer for exactly the same reason.</p>
+  <p>Personally, I find this a perfectly useful feature. However, in the case of a data agent, I would be particularly interested in avoiding having to explain the same business definition every time I want to make use of it in a different analysis.</p>
+
+  <h2>Which questions to use for testing?</h2>
+  <p>Let us take the <a href="/evoontology/">example of counting customers</a>. Having explained to the agent why a customer who places two orders on the same day should be counted only once, we could ask it to calculate the number of customers for an entire month.</p>
+  <p>Note that we can get the correct figure for every single day of the month and still get an incorrect monthly figure by adding up the daily figures. This makes the monthly calculation a considerably more interesting test than simply asking for the number of customers on another day.</p>
+  <p>I would also ask for the number of orders placed during the month. This is a calculation the agent might have been perfectly capable of doing before we started “improving” it.</p>
+
+  <h2>Comparing the answers</h2>
+  <p>I would set aside both questions and their expected answers prior to providing any feedback. We can then run the same set of questions with and without the information the agent stored as a result of the feedback, keeping the model, data and tools the same. Since we may get different answers in different executions, I would repeat the comparison several times.</p>
+  <p>Suppose that initially the agent got the number of orders right and the number of customers wrong, whereas after incorporating the feedback it got the number of customers right and the number of orders wrong. In both cases we would report an accuracy of 50%.</p>
+  <p>If we had access only to the accuracy figures we might conclude that the agent had simply ignored our feedback. Looking at the individual SQL queries we might find out that the agent had been quite diligent in applying our recommendation to count distinct customer IDs, even when we asked it to count orders.</p>
 </Notebook>

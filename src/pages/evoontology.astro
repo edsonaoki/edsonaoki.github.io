@@ -1,18 +1,19 @@
 ---
 import Notebook from '../layouts/Notebook.astro';
 ---
-<Notebook title="EvoOntology" description="A worked example of how a self-improving data agent might learn when to count distinct customers.">
-  <p>EvoOntology is my experiment with self-improving data agents. Here’s a toy example of a choice an agent faces when it decides what to remember.</p>
-  <h2>Three orders, two customers</h2>
-  <p>Imagine a shop that received three orders on Monday. Ada placed two and Ben placed one. Each order occupies one row in a table.</p>
-  <p>I ask how many customers bought something on Monday. The agent counts the rows and says three. I point out that Ada ordered twice.</p>
-  <p>It’s tempting to save a short instruction like “always count distinct customer IDs.” That gets Monday’s answer right. It also quietly breaks a perfectly good way of counting orders.</p>
-  <h2>A narrower correction</h2>
-  <p>I’d try saving what each row represents and when to use the customer ID. For this table, a row is an order. When counting buyers, count each customer ID once within the period in question.</p>
-  <p>Now suppose Ada places one more order on Tuesday. Here are the two checks I’d use for the combined period.</p>
-  <ul>
-    <li>How many people bought something over the two days? <strong>Two.</strong> Ada appears on both days.</li>
-    <li>How many purchases did those people make? <strong>Four.</strong> Every order counts.</li>
-  </ul>
-  <p>Those are the expected answers for this example. To see whether keeping the correction actually helps, I’d use the comparison in <a href="/self-improvement-loops/">Testing a self-improvement loop</a>.</p>
+<Notebook title="EvoOntology" description="An experiment with data agents that learn reporting definitions from corrections to SQL queries.">
+  <p>Suppose we have a data analyst who is very familiar with SQL but has never worked with our database. How much of what we would have to explain to this analyst could a data agent learn from the corrections we make to the SQL queries it generates?</p>
+  <p>This is what I’m experimenting with in EvoOntology. I use Formula 1 data and a set of reporting conventions made up for this purpose. The idea is to have definitions specific to whoever is requesting the analysis, which the agent would have difficulty inferring from the database alone.</p>
+  <p>For the sake of simplicity, let us use an example from retail.</p>
+
+  <h2>Calculating the number of customers</h2>
+  <p>Suppose we have a table containing one record per order and that on Monday we received 3 orders, 2 from Ada and 1 from Ben. If we ask the agent how many customers bought something on Monday and it simply counts the records, we will get 3 customers.</p>
+  <p>Anyone familiar with SQL will probably be tempted to tell the agent to replace <code>COUNT(*)</code> with <code>COUNT(DISTINCT customer_id)</code>. This will certainly solve our problem for Monday.</p>
+  <p>Now let us assume that on Tuesday we received only one order, again from Ada. Using the corrected query we get 2 customers on Monday and 1 on Tuesday. How many customers did we have over the two days?</p>
+  <p>Interestingly enough, if we add up the results of our two perfectly correct queries we are back to having 3 customers!</p>
+  <p>In order to arrive at the correct figure of 2, we need to count distinct customer IDs over the entire period for which we are doing the analysis. On the other hand, if we were interested in the number of orders, adding up the daily figures would give us exactly what we want, i.e. 4 orders.</p>
+
+  <h2>What information to keep?</h2>
+  <p>I would find it useful for the agent to retain both the fact that each record in this particular table corresponds to an order and the definition of a customer for the purpose of this report. The SQL expression by itself tells us very little about when to use it.</p>
+  <p>In the experiments I compare the answers obtained without retaining information from previous questions with those obtained by keeping written instructions or by updating an ontology. For the comparison I’m particularly interested in <a href="/self-improvement-loops/">how the agent handles new questions</a>.</p>
 </Notebook>

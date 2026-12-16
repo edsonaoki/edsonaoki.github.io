@@ -1,21 +1,21 @@
 ---
 import Notebook from '../layouts/Notebook.astro';
 ---
-<Notebook description="Edson Aoki’s notes on how AI agents learn from experience and how AI changes the way we work.">
-  <p>I study how AI agents learn from experience. I’m especially interested in what happens after we correct an agent and give it a different problem.</p>
-  <p>I also explore how AI changes the way we work. One place I get to try out those ideas is in a tactical game I’m making for mobile.</p>
+<Notebook description="Edson Aoki’s notes on self-improving AI agents and on using AI to develop a tactical role-playing game.">
+  <p>One of the things that interests me about AI is the amount of work we may end up doing ourselves in order to automate a particular task.</p>
+  <p>For instance, if I have to explain to a data agent how to calculate the same metric every time I ask for a slightly different analysis, I might very well spend more time explaining the calculation than I would have spent writing the SQL myself. I’m interested in how we can get these agents to learn from the work we have already done with them.</p>
 
   <section id="research">
     <h2>Research notes</h2>
     <h3><a href="/self-improvement-loops/">Testing a self-improvement loop</a></h3>
-    <p>Ask an agent the same question twice and it might remember the answer. I’d rather give it two new questions. One should reward the lesson it learned. The other should catch it applying that lesson too broadly.</p>
+    <p>Suppose two versions of a data agent answer 50% of our questions correctly. It makes quite a difference whether they got the same 50% right.</p>
   </section>
 
   <section id="projects">
     <h2>Projects</h2>
     <h3><a href="/evoontology/">EvoOntology</a></h3>
-    <p>My experiment with self-improving data agents. A small example about counting customers shows why the wording of a correction matters.</p>
+    <p>I’m experimenting with having a data agent learn how we define the metrics we use in our analyses. I use the example of counting customers to illustrate what information I would like the agent to retain.</p>
     <h3><a href="/melkiria/">Melkiria</a></h3>
-    <p>A tactical mobile RPG I’m developing with AI. A note on turning a rule about undoing a move into something I can play and judge for myself.</p>
+    <p>On a somewhat different subject, I’m developing a tactical role-playing game for mobile phones. This has given me an opportunity to experiment with using AI in the design of the game as well as in the implementation.</p>
   </section>
 </Notebook>

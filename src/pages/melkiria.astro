@@ -1,13 +1,18 @@
 ---
 import Notebook from '../layouts/Notebook.astro';
 ---
-<Notebook title="Melkiria" description="A design note on using AI to explore when a player can undo a move in a tactical mobile RPG.">
-  <p>Melkiria is a tactical role-playing game I’m developing for mobile. It’s also where I experiment with AI-native ways of working. A small decision about movement illustrates what I mean.</p>
-  <h2>Undoing a move</h2>
-  <p>On a phone, it’s easy to tap the square next to the one you meant. I want to let a player take that move back. Now imagine that an enemy reacts halfway through the move. The player has just learned something about the enemy.</p>
-  <p>If I let the player rewind, they can try several paths to find out which ones provoke a reaction. An accommodation for a misplaced tap has become a way to scout.</p>
-  <h2>Turning the rule into a playtest</h2>
-  <p>I can give an AI assistant a pair of situations to set up. In one, the character completes a first move uninterrupted and can return to the starting square. In the other, an enemy reacts and the move stands.</p>
-  <p>That gives me something specific to try. I’d play the two situations back to back and pay attention to the instant the option to undo disappears. If I have to explain why it disappeared, I’d look at how the game shows the reaction before changing the rule.</p>
-  <p>That’s where I find a playable version useful. It lets me notice a problem with what the player sees even when the code follows the rule exactly.</p>
+<Notebook title="Melkiria" description="Using AI in the development of a tactical mobile RPG, illustrated by the decision to let a player undo a move.">
+  <p>Melkiria is a tactical role-playing game I’m developing for mobile phones. One of the difficulties I find in specifying what I want an AI coding assistant to implement is that, in the case of a game, I would quite often like to play it first.</p>
+  <p>Take for instance a decision as simple as whether or not to include an undo button.</p>
+
+  <h2>Allowing the player to undo a move</h2>
+  <p>In Melkiria we move a character by tapping on the square we want the character to go to. Considering the size of a mobile phone screen, it would be rather annoying if, having inadvertently tapped on an adjacent square, we had to live with the consequences of our lack of precision for the rest of the battle.</p>
+  <p>Now, one of the possible consequences of moving a character is that an enemy may react to the movement. If we could undo the move in this case, what would prevent us from trying out several different paths just to find out in which cases the enemy reacts?</p>
+  <p>Note that this is the case even if the enemy misses. This would actually be a particularly convenient case to handle in the code, as we wouldn’t even have to restore the character’s hit points. The player, however, has already found out that the enemy reacts.</p>
+  <p>In Melkiria, if we move first, we can undo the move until we perform an action or trigger a reaction. Even a missed reaction makes the move final.</p>
+
+  <h2>Where AI comes in</h2>
+  <p>Having arrived at this rather elaborate specification for an undo button, I could ask an AI coding assistant to implement it and write automated tests for the various situations described above.</p>
+  <p>What I find particularly useful is that I can also ask it to set up two almost identical situations for me to play, in one of which the enemy reacts and misses, whereas in the other the enemy doesn’t react at all.</p>
+  <p>In both cases my character ends up on the same square with exactly the same number of hit points. If, having played both situations, I can’t figure out why the undo button is available in only one of them, I would probably want to change the way the game displays the enemy’s reaction. All the automated tests for the undo button could have passed.</p>
 </Notebook>
