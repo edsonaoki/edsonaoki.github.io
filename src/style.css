@@ -23,7 +23,7 @@ p{color:#455065;margin:18px 0 0}
 .button{width:fit-content;background:var(--blue);color:white;border-radius:7px;padding:12px 21px;gap:22px;font-size:16px;font-weight:500}
 .button span{font-size:21px;line-height:1}
 .button:hover{background:#1735af;color:white;text-decoration:none}
-.portrait{width:86%;height:auto;justify-self:end;border-radius:18px}
+.loop{width:100%;color:var(--blue)}
 #projects,#research{padding:54px 0 68px}
 h2{font-size:clamp(32px,3vw,42px)}
 .grid{margin-top:32px}
@@ -34,7 +34,7 @@ article .label{margin-bottom:10px;font-size:13px}
 h3{font-size:31px}
 @media(max-width:850px){
   .hero,#research,.grid{grid-template-columns:1fr}
-  .portrait{width:100%;max-width:420px;justify-self:center}
+  .loop{max-width:460px;justify-self:center}
   .hero{padding:48px 0 32px;gap:32px}
   h1{font-size:clamp(40px,8.1vw,62px)}
   .intro{font-size:18px}

@@ -1,6 +1,16 @@
 ---
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '../style.css';
+
+// Cross sections along a three-lobed loop, projected onto the page.
+const rings = Array.from({ length: 216 }, (_, i) => {
+  const t = i * Math.PI / 108;
+  const x = 260 + 79 * (Math.sin(t) + 2 * Math.sin(2*t));
+  const y = 260 + 68 * (Math.cos(t) - 2 * Math.cos(2*t));
+  const angle = Math.atan2(79*(Math.cos(t)+4*Math.cos(2*t)),68*(Math.sin(t)-4*Math.sin(2*t)));
+  const width = 50 + 13 * Math.sin(3*t);
+  return { x, y, angle: angle * 180 / Math.PI, width };
+});
 ---
 <!doctype html>
 <html lang="en">
@@ -28,7 +38,11 @@ import '../style.css';
         <p class="intro">I’m Edson Aoki. I study self-improvement loops in AI agents and explore AI-native ways of working through personal projects.</p>
         <a class="button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
       </div>
-      <img class="portrait" src="/edson-aoki.webp" alt="Edson Aoki" width="960" height="960" fetchpriority="high" />
+      <svg class="loop" aria-hidden="true" viewBox="-30 -14 580 502" fill="none" stroke="currentColor" stroke-width="1.25">
+        {rings.map(({ x,y,angle,width }) => (
+          <ellipse rx={width.toFixed(2)} ry="24" transform={`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${angle.toFixed(2)})`}/>
+        ))}
+      </svg>
     </section>
     <section id="projects">
       <h2>Selected projects</h2>
