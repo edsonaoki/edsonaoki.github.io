@@ -31,6 +31,7 @@ header {
   color: inherit;
   text-decoration: none;
 }
+.credential { font-size: .68em; font-weight: normal; letter-spacing: 0; color: #505961; }
 nav, footer { font-size: 1rem; }
 nav { flex-wrap: wrap; gap: .6rem 1.1rem; }
 nav a { white-space: nowrap; }
@@ -69,7 +70,7 @@ footer { margin-top: 3rem; }
   body { font-size: 1.0625rem; }
   header { margin-bottom: 1.6rem; }
   nav { gap: .6rem .72rem; font-size: .9375rem; }
-  .name a { font-size: clamp(1.42rem, 7vw, 2rem); }
+  .name a { font-size: clamp(1.15rem, 6.4vw, 2rem); }
   .portrait { width: 8rem; margin: .25rem 0 .6rem 1rem; }
 }
 @media (max-width: 23.5rem) {
