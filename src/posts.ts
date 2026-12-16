@@ -12,20 +12,10 @@ export const projects = {
 export const posts = [
   {
     project: 'data',
-    href: '/self-improvement-loops/',
-    title: 'Testing a self-improvement loop',
-    summary: 'Suppose two versions of a data agent answer 50% of our questions correctly. It makes quite a difference whether they got the same 50% right.',
+    series: projects.data.name,
+    installment: 'Part 1 of 5',
+    href: '/how-much-business-knowledge-does-a-data-agent-need/',
+    title: 'How much business knowledge does a data agent need?',
+    summary: 'I asked a data agent 50 questions about Formula 1. All 50 SQL queries ran without errors. Five gave me the results I wanted.',
   },
-  {
-    project: 'data',
-    href: '/counting-customers/',
-    title: 'What a data agent needs to know to count customers',
-    summary: 'We can calculate the number of customers correctly for every single day of the month and still get the monthly figure wrong. What information should the agent retain when we correct its SQL?',
-  },
-  {
-    project: 'game',
-    href: '/melkiria/',
-    title: 'Designing an undo button for Melkiria',
-    summary: 'I thought I’d use the example of a fairly trivial piece of functionality to illustrate one of the difficulties in specifying what I want an AI coding assistant to implement. It takes me several paragraphs to explain when to enable the button.',
-  },
-] satisfies { project: keyof typeof projects; href: string; title: string; summary: string }[];
+] satisfies { project: keyof typeof projects; series?: string; installment?: string; href: string; title: string; summary: string }[];

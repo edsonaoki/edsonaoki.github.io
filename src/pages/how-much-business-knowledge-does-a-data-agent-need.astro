@@ -1,0 +1,172 @@
+---
+import Notebook from '../layouts/Notebook.astro';
+import { posts } from '../posts';
+const post = posts.find(item => item.href === Astro.url.pathname)!;
+---
+<Notebook title={post.title} description={post.summary}>
+  <p class="series"><a href="/projects/#data">{post.series}</a> · {post.installment}</p>
+  <p>Suppose you ask a data analyst how many customers you lost last month and, a few minutes later, receive a file containing the names of the customers who cancelled their subscriptions. You open the file and, much to your surprise, find your own name in it. You are fairly sure you are still a customer, having just paid the bill.</p>
+  <p>As it happens, you had two subscriptions and cancelled one of them. You point this out to the analyst, who subsequently sends you the corrected file. So far so good. How many times do you expect to have to explain this to the same analyst?</p>
+  <p>I would imagine that very few people would be particularly impressed if, having received the correct file for January, they had to go through the same exercise in February. I would be considerably more interested in what happens when, a few months later, I ask the analyst to investigate the reasons for the increase in customer attrition. Will I have to remember to explain all over again what I mean by losing a customer?</p>
+  <p>This is one of the things I wanted to find out about AI agents. In particular, how much of the work of identifying what was useful in a correction, documenting it and making use of it subsequently can we leave to the agent itself?</p>
+<details><summary>In this article</summary><ol><li><a href="#s1">How much information did we supply in the correction?</a></li><li><a href="#s2">Looking for a problem I could actually test</a></li><li><a href="#s3">Inventing a rather peculiar reporting department</a></li><li><a href="#s4">From pit stops to a report by constructor</a></li><li><a href="#s5">How difficult were the new questions?</a></li></ol></details>
+  <h2 id="s1">How much information did we supply in the correction?</h2>
+  <p>For the sake of simplicity let us assume that the end date of a subscription is the first day on which it is no longer active and that we are interested in customers who went from having at least one subscription to having none. Here is a small example you can run in SQLite.</p>
+
+  <figure>
+    <pre><code>WITH subscriptions(customer, start_on, end_on) AS (
+  VALUES ('Ana','2023-01-01','2024-01-12'),
+         ('Ana','2023-02-01',NULL),
+         ('Ben','2023-01-01','2024-01-12'),
+         ('Cal','2023-05-01','2024-01-20'),
+         ('Cal','2024-01-20',NULL)
+)
+SELECT s.customer, s.end_on,
+       COUNT(t.customer) AS remaining
+FROM subscriptions s
+LEFT JOIN subscriptions t
+  ON s.customer = t.customer
+ AND t.start_on &lt;= s.end_on
+ AND (t.end_on IS NULL OR t.end_on &gt; s.end_on)
+WHERE s.end_on &gt;= '2024-01-01'
+  AND s.end_on &lt;  '2024-02-01'
+GROUP BY s.customer, s.end_on
+ORDER BY s.customer</code></pre><div class="scroll" tabindex="0"><table>
+      <tr><th scope="col">customer</th><th scope="col">end_on</th><th scope="col">remaining</th></tr>
+      <tr><td>Ana</td><td>2024-01-12</td><td>1</td></tr>
+      <tr><td>Ben</td><td>2024-01-12</td><td>0</td></tr>
+      <tr><td>Cal</td><td>2024-01-20</td><td>1</td></tr></table></div>
+    <figcaption><b>Figure 1.1.</b> An illustrative subscription history. A null end date means the subscription is still active.</figcaption>
+  </figure>
+
+  <p>We had three cancellations, all by different customers. Adding a <code>DISTINCT</code> to the original list of customers would therefore have the very desirable property of making no difference whatsoever to the result of our query. Only Ben ceased to be a customer.</p>
+  <p>Notice that Cal’s case is slightly different from Ana’s. Cal took out another subscription on the day the previous one ended. Had we used a strict inequality when comparing the start date of the other subscription with the cancellation date, Cal would be in our report as well. If we were to correct the analyst’s query using only Ana’s case as an example we could very easily overlook this detail.</p>
+  <p>There is a further simplification in the query above. Two subscriptions of the same customer ending on the same day could multiply the count of remaining subscriptions. Testing whether the count is zero still works. I would be rather reluctant to reuse that count in a report on the average number of subscriptions per customer!</p>
+  <p>Ideally I would like an agent to retain the definition, the period during which a subscription is considered active and the fact that the report deals with customers. I would probably be less enthusiastic about having the entire SQL query incorporated into the instructions for every subsequent analysis.</p>
+  <h2 id="s2">Looking for a problem I could actually test</h2>
+  <p>There is a slight inconvenience in using my example for an experiment. A reasonably good data agent might very well have asked me about customers with multiple subscriptions before writing a single line of SQL. It might even have guessed my definition correctly. How would I know whether it had learnt anything from my correction?</p>
+  <p>I used the Formula 1 database distributed with the legacy Mini-Dev version of <a href="https://bird-bench.github.io/">BIRD</a>. It has 13 tables and, among other things, details of individual race results, qualifying sessions, lap times and pit stops. There is quite a lot one can do with a database of this size even on a laptop.</p>
+
+  <figure>
+    <pre><code>SELECT MIN(ra.year) AS first_year,
+       MAX(ra.year) AS last_year,
+       COUNT(DISTINCT r.raceId) AS races,
+       COUNT(*) AS entries
+FROM results r JOIN races ra USING (raceId)</code></pre><div class="scroll" tabindex="0"><table>
+      <tr><th scope="col">first_year</th><th scope="col">last_year</th><th scope="col">races</th><th scope="col">entries</th></tr>
+      <tr><td>1950</td><td>2017</td><td>948</td><td>23179</td></tr></table></div>
+    <figcaption><b>Figure 1.2.</b> Counting races with results avoids including scheduled races for which the snapshot has no results.</figcaption>
+  </figure>
+
+  <p>My initial intention was to use the questions that came with the database. An example is to find the three German drivers born between 1980 and 1985 with the shortest average pit stop durations. We have to find the drivers, decide how to calculate the average and order the result. This is quite a reasonable exercise in generating SQL.</p>
+  <p>There is also the issue of what constitutes a correct answer. Suppose I ask for the names of three drivers and receive their names and the corresponding average durations. Personally I would find the additional information very useful. A program comparing two tables would have very little difficulty in ascertaining that the tables were different.</p>
+  <p>In one run using the original execution criterion, Codex without the additional knowledge base got 24 out of 53 questions right. In a separate run using a business-oriented rubric, which allowed, for example, some additional identifying information, it obtained full credit on 42 of the 49 eligible questions. I mention both figures because it would be very tempting to subtract one percentage from the other and conclude that we had measured the effect of changing the marking scheme. We had also changed the submissions and the set of eligible questions.</p>
+  <p>For my purposes the difficulty with the latter result was that even if I managed to build a fantastic knowledge base and the agent used it perfectly, there were only seven more questions on which it could obtain full credit. Furthermore, I had no guarantee that what was missing in those seven cases was knowledge of the business.</p>
+  <h2 id="s3">Inventing a rather peculiar reporting department</h2>
+  <p>I decided to keep the data and invent a department which produces reports on Formula 1. One of the advantages of being the sole employee of this department is that I could define the reporting conventions as I pleased. The following are the ten conventions I used in the experiment, which I called Formula One Plus. They have no official standing in Formula 1.</p>
+
+  <figure>
+    <div class="scroll" tabindex="0"><table>
+      <tr><th scope="col">Report</th><th scope="col">Include an entry when …</th></tr>
+      <tr><td>Front-row return</td><td>The driver starts first or second and finishes in the official top two.</td></tr>
+      <tr><td>Recovery drive</td><td>The numbered grid position is positive and the driver gains at least five places by the official numeric finish.</td></tr>
+      <tr><td>Distance credit</td><td>The driver completes at least 90% of the maximum laps completed in that race, even if retired.</td></tr>
+      <tr><td>Garage loss</td><td>The status is Engine, Gearbox or Transmission.</td></tr>
+      <tr><td>Service visit</td><td>There is a recorded second or later stop. Count the entry once.</td></tr>
+      <tr><td>Closing pace credit</td><td>The driver is in the top five on their own last recorded timing lap, even if they retire.</td></tr>
+      <tr><td>Qualifying conversion</td><td>A top-ten qualifier finishes better than their qualifying position before grid penalties.</td></tr>
+      <tr><td>Points rescue</td><td>The driver scores points after starting outside the top ten. Include grid zero.</td></tr>
+      <tr><td>Lead-lap delivery</td><td>The driver matches the maximum laps completed, irrespective of status.</td></tr>
+      <tr><td>Late service</td><td>At least one stop occurs strictly after two thirds of the maximum laps completed in the race.</td></tr></table></div>
+    <figcaption><b>Figure 1.3.</b> Each rule classifies one driver’s entry in one race. A driver can qualify for several reports.</figcaption>
+  </figure>
+
+  <p>Let us take the last example. If the leader completed 60 laps, a stop on lap 40 doesn’t qualify, whereas a stop on lap 41 does. If a driver stopped on laps 41 and 52 we still credit the driver only once. And if the driver completed only 45 laps we still use 60 as the basis for the calculation.</p>
+  <p>How many of these details could we possibly infer by inspecting the table containing the pit stops? We could certainly find out on which laps people stopped. I would be very interested to know how we could find out that I preferred two thirds to three quarters.</p>
+  <h2 id="s4">From pit stops to a report by constructor</h2>
+  <p>Let us calculate a few figures for 2012 and 2013. Those familiar with SQL will probably have realised that joining the pit stops directly to the results is going to cause us some inconvenience. The number of entries after the join will depend on the number of pit stops. There is also the possibility that the drivers in whom we are interested didn’t make any stops at all.</p>
+
+  <figure>
+    <pre><code>WITH distance AS (
+  SELECT raceId, MAX(laps) AS n
+  FROM results GROUP BY raceId
+), late AS (
+  SELECT ra.year, p.raceId, p.driverId,
+         COUNT(*) AS stops
+  FROM pitStops p JOIN distance d USING (raceId)
+  JOIN races ra USING (raceId)
+  WHERE ra.year IN (2012, 2013)
+    AND 3*p.lap &gt; 2*d.n
+  GROUP BY ra.year, p.raceId, p.driverId
+)
+SELECT year, SUM(stops) AS stops,
+       COUNT(DISTINCT raceId) AS races,
+       COUNT(DISTINCT driverId) AS drivers,
+       COUNT(*) AS entries
+FROM late GROUP BY year ORDER BY year</code></pre><div class="scroll" tabindex="0"><table>
+      <tr><th scope="col">year</th><th scope="col">stops</th><th scope="col">races</th><th scope="col">drivers</th><th scope="col">entries</th></tr>
+      <tr><td>2012</td><td>144</td><td>18</td><td>24</td><td>133</td></tr>
+      <tr><td>2013</td><td>154</td><td>18</td><td>22</td><td>150</td></tr></table></div>
+    <figcaption><b>Figure 1.4.</b> Four quantities that could quite reasonably be called the number of late services. The last column counts eligible driver–race pairs.</figcaption>
+  </figure>
+
+  <p>For a report on garage losses we have a different problem. A driver may have an engine failure and no recorded stop. If we start with the table of late stops we have already lost the driver before getting round to checking the status.</p>
+  <p>The last of the 50 questions I prepared required us to compare, for constructors appearing in both seasons, the change in late service entries with the change in garage losses. We only want the constructors for which the two changes were different. Here is one way of doing it.</p>
+
+  <figure>
+    <pre><code>WITH entries AS (
+  SELECT raceId, driverId, constructorId,
+         year, statusId,
+         MAX(laps) OVER (PARTITION BY raceId) AS n
+  FROM results JOIN races USING (raceId)
+  WHERE year IN (2012, 2013)
+), flags AS (
+  SELECT e.*, CASE year WHEN 2013 THEN 1
+                         ELSE -1 END AS sign,
+         EXISTS (
+           SELECT 1 FROM pitStops p
+           WHERE p.raceId = e.raceId
+             AND p.driverId = e.driverId
+             AND 3*p.lap &gt; 2*e.n
+         ) AS late,
+         statusId IN (5,6,7) AS loss
+  FROM entries e
+)
+SELECT constructorRef AS team,
+       SUM(sign*late) AS service_change,
+       SUM(sign*loss) AS loss_change
+FROM flags JOIN constructors USING (constructorId)
+GROUP BY constructorRef
+HAVING COUNT(DISTINCT year) = 2
+   AND SUM(sign*late) &lt;&gt; SUM(sign*loss)
+ORDER BY team</code></pre><div class="scroll" tabindex="0"><table>
+      <tr><th scope="col">team</th><th scope="col">service_change</th><th scope="col">loss_change</th></tr>
+      <tr><td>caterham</td><td>-7</td><td>0</td></tr>
+      <tr><td>ferrari</td><td>2</td><td>0</td></tr>
+      <tr><td>force_india</td><td>6</td><td>0</td></tr>
+      <tr><td>lotus_f1</td><td>4</td><td>1</td></tr>
+      <tr><td>marussia</td><td>3</td><td>-1</td></tr>
+      <tr><td>mclaren</td><td>0</td><td>-1</td></tr>
+      <tr><td>mercedes</td><td>2</td><td>1</td></tr>
+      <tr><td>red_bull</td><td>4</td><td>0</td></tr>
+      <tr><td>sauber</td><td>5</td><td>1</td></tr>
+      <tr><td>toro_rosso</td><td>-1</td><td>1</td></tr>
+      <tr><td>williams</td><td>11</td><td>-1</td></tr></table></div>
+    <figcaption><b>Figure 1.5.</b> A compact equivalent of the reference calculation for question 50. Both changes are 2013 minus 2012.</figcaption>
+  </figure>
+
+  <p>Notice where we apply the condition that the constructor must appear in both years. A constructor with no garage losses in one of the years may have had a considerable improvement in this particular statistic. It would be a pity to exclude it from the report on account of its good performance.</p>
+  <h2 id="s5">How difficult were the new questions?</h2>
+  <p>I prepared ten questions on season totals, ten on constructors and ten on rounds in which several constructors qualified. Another ten required combining two definitions for the same driver, possibly in different races. The remaining ten involved the year-over-year comparison illustrated above. Each question had a reference query, a set of expected rows and an explanation to be supplied if the agent got it wrong.</p>
+  <p>I first ran the questions in the order in which I had prepared them, without providing examples or allowing the agent to retain any information from one question to the next.</p>
+
+  <figure>
+    <div class="bar"><span>Season totals</span><b>0/10</b><div><i style="width:0%"></i></div></div><div class="bar"><span>By constructor</span><b>2/10</b><div><i style="width:20%"></i></div></div><div class="bar"><span>By round</span><b>3/10</b><div><i style="width:30%"></i></div></div><div class="bar"><span>Two rules by driver</span><b>0/10</b><div><i style="width:0%"></i></div></div><div class="bar"><span>Changes by constructor</span><b>0/10</b><div><i style="width:0%"></i></div></div>
+    <figcaption><b>Figure 1.6.</b> Correct first submissions out of ten in each group in the original, unshuffled run.</figcaption>
+  </figure>
+
+  <p>All 50 final SQL queries executed successfully. Five produced the expected results. I had apparently become quite proficient at making life difficult for a data agent.</p>
+  <p>It would be a mistake to interpret the 10% as a measure of the agent’s ability to write SQL, or to compare it directly with the 85.7% obtained on the earlier exercise. I deliberately withheld information necessary to answer my questions and, having specified the columns and ordering required, compared the complete ordered results. Even an extremely competent analyst would have good reason to complain about the arrangement.</p>
+  <p>What I particularly wanted to avoid, however, was having to write the equivalent of the table of ten definitions for every database I might want to analyse before I could start using an agent. If, in the course of doing my work, I have already explained why a query is incorrect, could the agent do some of this documentation for me?</p>
+  <p>Before attempting to automate the writing of the documentation I had to decide what I would like the agent to write. As we will see in the next article, even a calculation as simple as the percentage of records with a non-null value gives us quite a few options.</p>
+</Notebook>

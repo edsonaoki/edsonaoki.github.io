@@ -9,6 +9,7 @@ import { posts } from '../posts';
     <h2>Blog posts</h2>
     {posts.map(post => (
       <article>
+        <small>{post.series} · {post.installment}</small>
         <h3><a href={post.href}>{post.title}</a></h3>
         <p>{post.summary}</p>
       </article>
