@@ -23,8 +23,10 @@ const Name = title ? 'div' : 'h1';
         <a href="/"><img src="/icon.svg" width="32" height="32" alt="" />Edson Aoki</a>
       </Name>
       <nav aria-label="Main">
+        <a href="/about/" aria-current={Astro.url.pathname === '/about/' ? 'page' : undefined}>About</a>
         <a href="/#research">Research</a>
         <a href="/#projects">Projects</a>
+        <a href="/other-stuff/" aria-current={Astro.url.pathname === '/other-stuff/' ? 'page' : undefined}>Other stuff</a>
         <a href="https://github.com/edsonaoki">GitHub</a>
       </nav>
     </header>

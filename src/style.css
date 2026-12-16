@@ -32,7 +32,11 @@ header {
   text-decoration: none;
 }
 nav, footer { font-size: 1rem; }
-nav { gap: 1.3rem; }
+nav { flex-wrap: wrap; gap: .6rem 1.1rem; }
+nav a { white-space: nowrap; }
+nav a[aria-current] { color: inherit; text-decoration: underline; }
+.portrait { float: right; width: 10rem; height: auto; margin: 0 0 1rem 1.5rem; }
+.papers { padding-left: 1.2rem; font-size: 1rem; }
 a {
   color: #235ba0;
   text-underline-offset: .18em;
@@ -56,8 +60,16 @@ section p + h3 { margin-top: 1.5rem; }
 article h2 { margin: 2rem 0 .8rem; font-size: 1.4rem; }
 li { margin-bottom: .65rem; }
 footer { margin-top: 3rem; }
+@media (max-width: 42rem) {
+  header { flex-direction: column; align-items: start; }
+}
 @media (max-width: 34rem) {
   body { font-size: 1.0625rem; }
-  header { flex-direction: column; align-items: start; margin-bottom: 1.6rem; }
+  header { margin-bottom: 1.6rem; }
+  nav { gap: .6rem .72rem; font-size: .9375rem; }
+  .portrait { width: 7rem; margin: .25rem 0 .6rem 1rem; }
   section { margin-top: 2rem; }
+}
+@media (max-width: 23.5rem) {
+  nav { max-width: 15rem; column-gap: 1.25rem; }
 }
