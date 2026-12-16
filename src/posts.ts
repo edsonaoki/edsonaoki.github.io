@@ -28,7 +28,7 @@ export const posts = [
       cutoffBasis: 'Experiment presentation snapshot (estimated)',
     },
     series: projects.data.name,
-    installment: 'Part 1 of 5',
+    installment: 'Part 1',
     href: '/how-much-business-knowledge-does-a-data-agent-need/',
     title: 'How much business knowledge does a data agent need?',
     summary: 'I asked a data agent 50 questions about Formula 1. All 50 SQL queries ran without errors. Five gave me the results I wanted.',
